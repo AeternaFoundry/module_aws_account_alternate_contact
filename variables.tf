@@ -9,6 +9,10 @@ Required:
     - title
 Optional:
     - account_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +22,11 @@ EOT
     phone_number           = string
     title                  = string
     account_id             = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

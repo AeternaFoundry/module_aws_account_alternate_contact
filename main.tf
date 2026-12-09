@@ -7,5 +7,14 @@ resource "aws_account_alternate_contact" "account_alternate_contacts" {
   phone_number           = each.value.phone_number
   title                  = each.value.title
   account_id             = each.value.account_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
